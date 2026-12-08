@@ -1,0 +1,9 @@
+{
+  "name": "bedrock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bedrock local development server",
+  "scripts": {
+    "start": "node startup.js"
+  }
+}
