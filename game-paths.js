@@ -20,10 +20,11 @@ self.addEventListener("fetch", event => {
     const pageURL = new URL(client.url);
     if (pageURL.origin !== self.location.origin) return original;
 
-    const match = pageURL.pathname.match(
-      /^(.*\/assets\/lessons\/(?:sky|mac)\/[^/]+)\//
+    if (!/\/assets\/lessons\/(?:sky|mac)\//.test(pageURL.pathname)) return original;
+    const gameDirectory = pageURL.pathname.slice(
+      0,
+      pageURL.pathname.lastIndexOf("/") + 1
     );
-    if (!match) return original;
 
     const pathname = requestURL.pathname;
     if (
@@ -32,7 +33,7 @@ self.addEventListener("fetch", event => {
       pathname.startsWith("/assets/images/")
     ) return original;
 
-    const localURL = new URL(match[1] + pathname, self.location.origin);
+    const localURL = new URL(gameDirectory + pathname.replace(/^\\//, ""), self.location.origin);
     localURL.search = requestURL.search;
 
     const fallback = await fetch(new Request(localURL.href, request));
