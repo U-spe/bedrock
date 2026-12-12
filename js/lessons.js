@@ -47,6 +47,19 @@
      HELPERS
   ------------------------------------------------------- */
 
+  async function registerGamePathRecovery() {
+    if (!("serviceWorker" in navigator)) return;
+    try {
+      await navigator.serviceWorker.register("/game-paths.js", {
+        scope: "/",
+        updateViaCache: "none"
+      });
+      await navigator.serviceWorker.ready;
+    } catch (error) {
+      console.warn("[Bedrock] Game path recovery unavailable:", error);
+    }
+  }
+
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({
       "&": "&amp;",
@@ -136,6 +149,7 @@
   ------------------------------------------------------- */
 
   async function init() {
+    await registerGamePathRecovery();
     setStatus("Initializing Bedrock game systems...");
 
     try {
