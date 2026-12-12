@@ -19,21 +19,20 @@ self.addEventListener("fetch", event => {
 
     const pageURL = new URL(client.url);
     if (pageURL.origin !== self.location.origin) return original;
+    if (!pageURL.pathname.includes("/assets/lessons/")) return original;
 
-    if (!/\/assets\/lessons\/(?:sky|mac)\//.test(pageURL.pathname)) return original;
     const gameDirectory = pageURL.pathname.slice(
       0,
       pageURL.pathname.lastIndexOf("/") + 1
     );
 
     const pathname = requestURL.pathname;
-    if (
-      pathname === "/" ||
-      pathname.startsWith("/assets/lessons/") ||
-      pathname.startsWith("/assets/images/")
-    ) return original;
+    if (pathname === "/" || pathname.startsWith("/assets/images/")) {
+      return original;
+    }
 
-    const localURL = new URL(gameDirectory + pathname.replace(/^\\//, ""), self.location.origin);
+    const localPath = pathname.replace(/^\/+/, "");
+    const localURL = new URL(gameDirectory + localPath, self.location.origin);
     localURL.search = requestURL.search;
 
     const fallback = await fetch(new Request(localURL.href, request));
