@@ -50,8 +50,8 @@
   async function registerGamePathRecovery() {
     if (!("serviceWorker" in navigator)) return;
     try {
-      await navigator.serviceWorker.register("/game-paths.js", {
-        scope: "/",
+      await navigator.serviceWorker.register("/js/game-paths.js", {
+        scope: "/assets/lessons/",
         updateViaCache: "none"
       });
       await navigator.serviceWorker.ready;
