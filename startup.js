@@ -62,10 +62,16 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    res.writeHead(200, {
+    const responseHeaders = {
       "Content-Type": MIME_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream",
       "X-Content-Type-Options": "nosniff"
-    });
+    };
+
+    if (pathname === "/js/game-paths.js") {
+      responseHeaders["Service-Worker-Allowed"] = "/assets/lessons/";
+    }
+
+    res.writeHead(200, responseHeaders);
 
     if (req.method === "HEAD") {
       res.end();
