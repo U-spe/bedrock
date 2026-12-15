@@ -49,12 +49,38 @@
 
   async function registerGamePathRecovery() {
     if (!("serviceWorker" in navigator)) return;
+
     try {
-      await navigator.serviceWorker.register("/js/game-paths.js", {
-        scope: "/assets/lessons/",
-        updateViaCache: "none"
-      });
-      await navigator.serviceWorker.ready;
+      const registration = await navigator.serviceWorker.register(
+        "/js/game-paths.js",
+        {
+          scope: "/assets/lessons/",
+          updateViaCache: "none"
+        }
+      );
+
+      // lessons.html is outside the worker scope, so navigator.serviceWorker.ready
+      // would wait forever. Wait on this registration directly instead.
+      const worker =
+        registration.installing ||
+        registration.waiting ||
+        registration.active;
+
+      if (worker && worker.state !== "activated") {
+        await new Promise((resolve) => {
+          const onStateChange = () => {
+            if (worker.state === "activated" || worker.state === "redundant") {
+              worker.removeEventListener("statechange", onStateChange);
+              resolve();
+            }
+          };
+
+          worker.addEventListener("statechange", onStateChange);
+          onStateChange();
+        });
+      }
+
+      console.info("[Bedrock] Game path recovery ready:", registration.scope);
     } catch (error) {
       console.warn("[Bedrock] Game path recovery unavailable:", error);
     }
