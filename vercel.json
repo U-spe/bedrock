@@ -5,5 +5,16 @@
       "destination": "main.html"
     }
   ],
+  "headers": [
+    {
+      "source": "/js/game-paths.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/assets/lessons/"
+        }
+      ]
+    }
+  ],
   "cleanUrls": true
 }
