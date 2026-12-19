@@ -70,7 +70,7 @@
 
     frame = controller.createFrame();
     frame.element.className = "bedrock-proxy-frame";
-    frame.element.setAttribute("title", "Google");
+    frame.element.setAttribute("title", "Browser");
     frame.element.setAttribute("allow", "fullscreen");
     frameWrap.appendChild(frame.element);
 
@@ -78,38 +78,28 @@
     return true;
   }
 
-  function normalizeGoogleAddress(raw) {
+  function normalizeAddress(raw) {
     let value = raw.trim();
     if (!value) return null;
 
     if (!/^[a-zA-Z][a-zA-Z\d+.-]*:\/\//.test(value)) {
-      if (/^(localhost|127\.0\.0\.1|\d{1,3}(?:\.\d{1,3}){3})(?::\d+)?(?:\/|$)/i.test(value)) {
-        throw new Error("Only google.com and its subdomains are allowed.");
-      }
-      if (/^[^\s/]+\.[a-z]{2,}(?::\d+)?(?:\/|$)/i.test(value)) {
+      if (/^(localhost|127\.0\.0\.1|\d{1,3}(?:\.\d{1,3}){3}|[^\s/]+\.[a-zA-Z]{2,})(?::\d+)?(?:\/|$)/.test(value)) {
         value = "https://" + value;
       } else {
-        value = "https://www.google.com/search?q=" + encodeURIComponent(value);
+        value = "https://duckduckgo.com/?q=" + encodeURIComponent(value);
       }
     }
 
     const url = new URL(value);
-    const host = url.hostname.toLowerCase().replace(/\.$/, "");
     if (url.protocol !== "https:" && url.protocol !== "http:") {
-      throw new Error("Only web addresses are supported.");
-    }
-    if (host !== "google.com" && !host.endsWith(".google.com")) {
-      throw new Error("Only google.com and its subdomains are allowed.");
-    }
-    if (url.port && url.port !== "80" && url.port !== "443") {
-      throw new Error("Only standard web ports are allowed.");
+      throw new Error("Only http and https addresses are supported.");
     }
     return url.href;
   }
 
   function navigate(raw) {
     try {
-      const url = normalizeGoogleAddress(raw);
+      const url = normalizeAddress(raw);
       if (!url) return;
       if (!frame) throw new Error("The browser is still connecting. Try again in a moment.");
       frame.go(url);
@@ -126,7 +116,12 @@
     navigate(addressInput.value);
   });
 
-  $("home-button").addEventListener("click", () => navigate("https://www.google.com"));
+  $("home-button").addEventListener("click", () => {
+    browserView.hidden = true;
+    welcome.hidden = false;
+    currentAddress.textContent = "";
+  });
+
   $("reload-button").addEventListener("click", () => {
     if (frame && frame.element.contentWindow) {
       frame.element.contentWindow.location.reload();
