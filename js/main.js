@@ -3,6 +3,7 @@
   "use strict";
 
   const time = document.getElementById("time");
+  const introVideoPath = "/assets/images/intro.mp4";
   const date = document.getElementById("date");
 
   function updateClock() {
@@ -28,6 +29,39 @@
 
   updateClock();
   window.setInterval(updateClock, 1000);
+
+  function playIntro() {
+    if (sessionStorage.getItem("bedrock.intro.played") === "1") return;
+    sessionStorage.setItem("bedrock.intro.played", "1");
+
+    const overlay = document.createElement("div");
+    overlay.className = "bedrock-intro";
+    overlay.setAttribute("aria-label", "Bedrock intro");
+    const video = document.createElement("video");
+    video.src = introVideoPath;
+    video.autoplay = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    overlay.appendChild(video);
+    document.body.appendChild(overlay);
+
+    const close = () => {
+      if (!overlay.isConnected) return;
+      overlay.classList.add("is-leaving");
+      window.setTimeout(() => overlay.remove(), 350);
+    };
+    const fallback = window.setTimeout(close, 4000);
+    video.addEventListener("error", () => { window.clearTimeout(fallback); close(); }, { once: true });
+    video.play().catch(() => { window.clearTimeout(fallback); close(); });
+    window.setTimeout(() => { window.clearTimeout(fallback); close(); }, 4000);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", playIntro, { once: true });
+  } else {
+    playIntro();
+  }
 
   const canvas = document.getElementById("stars-canvas");
 
