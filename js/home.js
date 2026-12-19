@@ -6,8 +6,12 @@ clock();setInterval(clock,1000);
 async function battery(){const level=$("#battery-level"),icon=$("#battery-icon");if(!navigator.getBattery){level.textContent="n/a";return;}try{const b=await navigator.getBattery();const render=()=>{const p=Math.round(b.level*100);level.textContent=p+"%";icon.className=b.charging?"ri-battery-charge-line":p>=75?"ri-battery-2-line":p>=35?"ri-battery-low-line":"ri-battery-line";};render();b.addEventListener("levelchange",render);b.addEventListener("chargingchange",render);}catch{level.textContent="n/a";}}
 battery();
 const lines=["welcome home.","welcome to bedrock.","a little something for everyone.","1000+ games. and we're just getting started.","built different. literally.","take a look around.","you found the good stuff.","okay. one last thing...","WAIT. WHO'S THAT?"];
-let index=0;const line=$("#rotating-line"),scare=$("#jumpscare");
-function jumpscare(){scare.classList.add("active");scare.setAttribute("aria-hidden","false");setTimeout(()=>{scare.classList.remove("active");scare.setAttribute("aria-hidden","true");},1800);}
+let index=0;const line=$("#rotating-line"),scare=$("#jumpscare"),scareAudio=$("#jumpscare-audio");
+function jumpscare(){
+  scare.classList.add("active");scare.setAttribute("aria-hidden","false");
+  if(scareAudio){try{scareAudio.pause();scareAudio.currentTime=0;const playback=scareAudio.play();if(playback&&playback.catch)playback.catch(()=>{});}catch{}}
+  setTimeout(()=>{scare.classList.remove("active");scare.setAttribute("aria-hidden","true");if(scareAudio){scareAudio.pause();scareAudio.currentTime=0;}},1800);
+}
 function nextLine(){line.classList.add("swap");setTimeout(()=>{index=(index+1)%lines.length;line.textContent=lines[index];line.classList.remove("swap");if(index===lines.length-1)jumpscare();},260);}
 setTimeout(()=>{nextLine();setInterval(nextLine,3200);},2600);
 const toggle=$("#dock-toggle");function setMenu(v){document.body.classList.toggle("menu-collapsed",v);toggle.setAttribute("aria-expanded",String(!v));toggle.setAttribute("aria-label",v?"Expand menu":"Collapse menu");toggle.title=v?"Expand menu":"Collapse menu";toggle.innerHTML=v?'<i class="ri-arrow-down-s-line" aria-hidden="true"></i>':'<i class="ri-arrow-up-s-line" aria-hidden="true"></i>';try{localStorage.setItem("bedrock.menu.collapsed",v?"1":"0");}catch{}}
