@@ -1,0 +1,37 @@
+:root{color-scheme:dark;--bg:#090909;--panel:#111311;--line:#292d2a;--muted:#929b95;--text:#eef2ee;--green:#78b996}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif}
+body{min-height:100vh}
+button,input{font:inherit}
+.browser-shell{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 38%,rgba(66,105,79,.13),transparent 44%),var(--bg)}
+.browser-topbar{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:17px;font-weight:700;letter-spacing:-.04em}
+.brand img{width:27px;height:27px;object-fit:contain}
+.connection{display:flex;align-items:center;gap:9px;color:var(--muted);font:11px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em}
+.connection-dot{width:7px;height:7px;border-radius:50%;background:#a58b55;box-shadow:0 0 12px currentColor}
+.connection-dot.ready{background:var(--green)}
+.connection-dot.error{background:#c76f6f}
+.browser-stage{flex:1;display:grid;place-items:center;padding:38px 22px}
+.welcome{width:min(100%,720px);text-align:center;transform:translateY(-4vh)}
+.google-mark{font:700 66px Arial,sans-serif;background:conic-gradient(from -45deg,#4285f4 0 25%,#34a853 25% 48%,#fbbc05 48% 72%,#ea4335 72% 88%,#4285f4 88%);background-clip:text;-webkit-background-clip:text;color:transparent;margin-bottom:20px}
+.eyebrow{font:10px "JetBrains Mono",monospace;color:var(--green);letter-spacing:.2em;text-transform:uppercase;margin:0 0 13px}
+h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.065em;margin:0 0 30px;font-weight:600}
+.search-form{height:62px;display:flex;align-items:center;gap:14px;padding:7px 8px 7px 20px;border:1px solid #303832;border-radius:16px;background:rgba(19,23,20,.92);box-shadow:0 18px 70px rgba(0,0,0,.28);transition:border-color .2s,box-shadow .2s}
+.search-form:focus-within{border-color:#638a70;box-shadow:0 0 0 3px rgba(120,185,150,.08),0 18px 70px rgba(0,0,0,.28)}
+.search-icon{font-size:28px;color:#8b958e;line-height:1}
+.search-form input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--text);font-size:15px}
+.search-form input::placeholder{color:#727b74}
+.search-form button{height:46px;padding:0 19px;border:1px solid #476652;border-radius:11px;background:#1b2b20;color:#e8f3eb;font-weight:600;cursor:pointer}
+.search-form button:hover{background:#263c2d}
+.restriction{margin:19px 0 0;color:#727b74;font:10px "JetBrains Mono",monospace;letter-spacing:.025em}
+.browser-view{width:min(100%,1500px);height:min(78vh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 22px 90px rgba(0,0,0,.38)}
+.view-toolbar{height:45px;flex:0 0 45px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#111511;border-bottom:1px solid #2a302b}
+.view-toolbar button{width:28px;height:28px;border:1px solid #303832;border-radius:8px;background:#191f1a;color:#cdd5ce;cursor:pointer;font-size:17px}
+.current-address{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#aab4ac;font:11px "JetBrains Mono",monospace}
+.frame-wrap{position:relative;flex:1;background:#fff}
+.frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.browser-footer{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-top:1px solid rgba(255,255,255,.06);color:#687169;font:9px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:58px;transform:translate(-50%,12px);padding:11px 15px;border:1px solid #39443c;border-radius:10px;background:#151b16;color:#e5ece6;font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(max-width:600px){.browser-topbar{height:58px;padding:0 17px}.browser-stage{padding:24px 14px}.search-form{height:58px;padding-left:14px;gap:9px}.search-form button{padding:0 14px}.browser-view{height:80vh;border-radius:10px}.browser-footer{padding:0 17px}}

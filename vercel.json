@@ -6,6 +6,28 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    {
+      "source": "/scram/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/scram/:path*"
+    },
+    {
+      "source": "/controller/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/controller/:path*"
+    },
+    {
+      "source": "/utils/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/utils/:path*"
+    },
+    {
+      "source": "/libcurl/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/:path*"
+    },
+    {
+      "source": "/sw.js",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/sw.js"
+    }
+  ],
   "headers": [
     {
       "source": "/js/game-paths.js",

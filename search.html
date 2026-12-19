@@ -1,8 +1,51 @@
-<iframe
-  id="rockz-embed"
-  src="/assets/static/p-404.html"
-  title="Bedrock Search"
-  allow="fullscreen; clipboard-read; clipboard-write"
-  allowfullscreen
-  style="position:fixed;inset:0;width:100%;height:100%;border:0;display:block;"
-></iframe>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>browser | bedrock</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/proxy-browser.css">
+  <script src="/js/proxy-browser.js" defer></script>
+</head>
+<body>
+  <main class="browser-shell">
+    <header class="browser-topbar">
+      <a class="brand" href="/main.html" aria-label="Back to Bedrock home">
+        <img src="/assets/images/logo.png" alt="">
+        <span>bedrock</span>
+      </a>
+      <div class="connection"><span class="connection-dot" id="connection-dot"></span><span id="connection-status">connecting</span></div>
+    </header>
+
+    <section class="browser-stage">
+      <div class="welcome" id="welcome">
+        <div class="google-mark" aria-hidden="true">G</div>
+        <p class="eyebrow">bedrock browser</p>
+        <h1>search the web.</h1>
+        <form id="search-form" class="search-form">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="address" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Search Google or enter a URL" aria-label="Search Google or enter a URL">
+          <button type="submit">go <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="restriction">Connected through Bedrock. Only google.com and its subdomains are allowed.</p>
+      </div>
+
+      <section class="browser-view" id="browser-view" hidden>
+        <div class="view-toolbar">
+          <button id="home-button" type="button" aria-label="Go to Google">⌂</button>
+          <div class="current-address" id="current-address">google.com</div>
+          <button id="reload-button" type="button" aria-label="Reload page">↻</button>
+        </div>
+        <div class="frame-wrap" id="frame-wrap"></div>
+      </section>
+    </section>
+    <footer class="browser-footer"><span>bedrock / browser</span><span>google.com only</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

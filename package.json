@@ -5,5 +5,8 @@
   "description": "Bedrock local development server",
   "scripts": {
     "start": "node startup.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
   }
 }
