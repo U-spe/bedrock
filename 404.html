@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0a">
+  <title>404 | lost in the bedrock</title>
+  <link rel="icon" type="image/png" href="/assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#080b0a;--panel:rgba(17,24,20,.78);--line:rgba(175,211,188,.13);--muted:#87968c;--text:#edf5ef;--green:#9ae6b4}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:var(--bg)}
+    body{margin:0;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#17241b 0%,#0b110d 42%,#080b0a 78%);color:var(--text);font-family:"Space Grotesk",sans-serif}
+    body:before,body:after{content:"";position:fixed;inset:-40%;pointer-events:none}
+    body:before{background:repeating-linear-gradient(118deg,transparent 0 74px,rgba(170,220,184,.035) 75px,transparent 76px 150px);transform:perspective(700px) rotateX(58deg) translateY(18%);animation:grid 24s linear infinite;mask-image:linear-gradient(transparent,#000 35%,#000 75%,transparent)}
+    body:after{background:radial-gradient(circle at 50% 50%,transparent 0 20%,rgba(0,0,0,.42) 75%);z-index:0}
+    @keyframes grid{to{background-position:0 300px}}
+    .noise{position:fixed;inset:0;z-index:1;opacity:.12;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+    main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:32px}
+    .panel{position:relative;width:min(100%,760px);padding:clamp(28px,6vw,64px);border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,rgba(23,34,27,.88),var(--panel));box-shadow:0 30px 100px #0008,inset 0 1px #ffffff0b;backdrop-filter:blur(22px);text-align:center;overflow:hidden}
+    .panel:before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#a5e8b8aa,transparent)}
+    .topline{display:flex;align-items:center;justify-content:center;gap:10px;color:#a6b8aa;font:11px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green);animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
+    .number{position:relative;margin:26px 0 8px;font-size:clamp(100px,23vw,190px);font-weight:700;line-height:.86;letter-spacing:-.105em;color:#e9f4eb;text-shadow:0 0 55px #8be5aa20}
+    .number span{color:var(--green)}
+    h1{margin:26px 0 10px;font-size:clamp(23px,4vw,34px);letter-spacing:-.045em}
+    .desc{max-width:440px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.75}
+    .path{display:inline-flex;max-width:100%;margin-top:24px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:#05080666;color:#a9b9ad;font:12px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 19px;border:1px solid #9ae6b44a;border-radius:12px;background:#a0e8b51a;color:var(--text);font:600 14px "Space Grotesk",sans-serif;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+    .button:hover{transform:translateY(-2px);border-color:#a6eabb;background:#a0e8b52b}
+    .button.secondary{border-color:var(--line);background:#ffffff06;color:#b8c5bb}
+    .foot{margin-top:42px;color:#657369;font:10px "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+    @media(max-width:520px){main{padding:16px}.panel{border-radius:20px}.actions{flex-direction:column}.button{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main>
+    <section class="panel" aria-labelledby="heading">
+      <div class="topline"><span class="pulse"></span> bedrock navigation // signal lost</div>
+      <div class="number" aria-label="404">4<span>0</span>4</div>
+      <h1 id="heading">well, this is awkward.</h1>
+      <p class="desc">The page you're looking for isn't in this layer of Bedrock. It may have moved, been renamed, or never existed in the first place.</p>
+      <div class="path" id="missing-path">/unknown-location</div>
+      <div class="actions">
+        <a class="button" href="/main.html"><i class="ri-home-5-line" aria-hidden="true"></i> Back to Bedrock</a>
+        <a class="button secondary" href="/"><i class="ri-arrow-left-line" aria-hidden="true"></i> Return to start</a>
+      </div>
+      <div class="foot">you found the edge of the map · bedrock</div>
+    </section>
+  </main>
+  <script>
+    document.getElementById("missing-path").textContent = window.location.pathname;
+  </script>
+</body>
+</html>
