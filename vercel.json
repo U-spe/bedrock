@@ -1,8 +1,9 @@
 {
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/",
-      "destination": "main.html"
+      "source": "/home",
+      "destination": "/main.html",
+      "permanent": false
     }
   ],
   "headers": [
