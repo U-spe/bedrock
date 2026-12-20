@@ -101,7 +101,7 @@
 
     const socketProtocol = location.protocol === "https:" ? "wss:" : "ws:";
     const wispUrl = socketProtocol + "//" + location.host + "/api/wisp";
-    const transport = new LibcurlClient({ wisp: wispUrl });
+    const transport = new LibcurlClient({ websocket: wispUrl, wisp: wispUrl });
 
     controller = new Controller({ serviceworker, transport });
     if (typeof controller.wait === "function") {
