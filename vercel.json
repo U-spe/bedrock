@@ -32,15 +32,24 @@
       "destination": "https://bedrock-proxy-512242.subhub.tr/utils/:path*"
     },
     {
-      "source": "/sw.js",
-      "destination": "https://bedrock-proxy-512242.subhub.tr/sw.js"
-    },
-    {
       "source": "/wisp/:path*",
       "destination": "https://bedrock-proxy-512242.subhub.tr/wisp/:path*"
     }
   ],
   "headers": [
+    {
+      "source": "/js/bedrock-sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
     {
       "source": "/scram/:path*",
       "headers": [
@@ -78,15 +87,6 @@
         {
           "key": "Content-Type",
           "value": "application/javascript; charset=utf-8"
-        }
-      ]
-    },
-    {
-      "source": "/sw.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, max-age=0"
         }
       ]
     },
