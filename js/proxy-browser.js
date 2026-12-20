@@ -72,7 +72,7 @@
       throw new Error("This browser does not support service workers.");
     }
 
-    await navigator.serviceWorker.register(versioned("/sw.js"), { scope: "/" });
+    await navigator.serviceWorker.register(versioned("/js/bedrock-sw.js"), { scope: "/", updateViaCache: "none" });
     const registration = await navigator.serviceWorker.ready;
     const serviceworker =
       registration.active || registration.waiting || registration.installing;
