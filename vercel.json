@@ -8,6 +8,14 @@
   ],
   "rewrites": [
     {
+      "source": "/libcurl/index.mjs",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/index.mjs"
+    },
+    {
+      "source": "/libcurl/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/:path*"
+    },
+    {
       "source": "/scram/:path*",
       "destination": "https://bedrock-proxy-512242.subhub.tr/scram/:path*"
     },
@@ -20,15 +28,24 @@
       "destination": "https://bedrock-proxy-512242.subhub.tr/utils/:path*"
     },
     {
-      "source": "/libcurl/:path*",
-      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/:path*"
-    },
-    {
       "source": "/sw.js",
       "destination": "https://bedrock-proxy-512242.subhub.tr/sw.js"
+    },
+    {
+      "source": "/wisp/:path*",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/wisp/:path*"
     }
   ],
   "headers": [
+    {
+      "source": "/libcurl/:path*",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        }
+      ]
+    },
     {
       "source": "/js/game-paths.js",
       "headers": [
