@@ -8,6 +8,10 @@
   ],
   "rewrites": [
     {
+      "source": "/scram/scramjet-utils.js",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/utils/scramjet-utils.js"
+    },
+    {
       "source": "/libcurl/index.mjs",
       "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/index.mjs"
     },
@@ -38,11 +42,51 @@
   ],
   "headers": [
     {
+      "source": "/scram/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/controller/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
+      "source": "/utils/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/libcurl/:path*",
       "headers": [
         {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
           "key": "Content-Type",
           "value": "application/javascript; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
         }
       ]
     },
