@@ -97,7 +97,7 @@
     });
     const controllerType = controllerResponse.headers.get("content-type") || "";
     if (!controllerResponse.ok || !/(javascript|ecmascript)/i.test(controllerType)) {
-      const preview = (await controllerResponse.text()).slice(0, 160).replace(/\\s+/g, " ");
+      const preview = (await controllerResponse.text()).slice(0, 160).replace(/\s+/g, " ");
       throw new Error(
         "Scramjet controller worker unavailable (" +
         controllerResponse.status + ", " + (controllerType || "unknown content type") +
