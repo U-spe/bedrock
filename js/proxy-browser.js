@@ -33,6 +33,16 @@
     return path + "?v=" + encodeURIComponent(ASSET_VERSION);
   }
 
+  function withTimeout(promise, label, milliseconds = 20000) {
+    let timer;
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label + " timed out after " + milliseconds / 1000 + " seconds.")), milliseconds);
+      })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   function loadScript(path) {
     const src = versioned(path);
     return new Promise((resolve, reject) => {
@@ -111,7 +121,11 @@
     }).then((value) => value).catch((error) => {
       throw new Error("Bedrock service worker registration failed: " + (error.message || error));
     });
-    const readyRegistration = await navigator.serviceWorker.ready;
+    setStatus("starting service worker", "loading");
+    const readyRegistration = await withTimeout(
+      navigator.serviceWorker.ready,
+      "Service worker startup"
+    );
     const serviceworker =
       readyRegistration.active ||
       registration.active ||
@@ -155,12 +169,18 @@
     }
 
     const socketProtocol = location.protocol === "https:" ? "wss:" : "ws:";
-    const wispUrl = socketProtocol + "//" + location.host + "/api/wisp";
-    const transport = new LibcurlClient({ websocket: wispUrl, wisp: wispUrl });
+    // Wisp endpoints must end in "/". The Vercel relay forwards this path
+    // to HOKAS as /wisp/.
+    const wispUrl = socketProtocol + "//" + location.host + "/api/wisp/";
+    const transport = new LibcurlClient({ wisp: wispUrl });
 
+    setStatus("starting transport", "loading");
+    await withTimeout(transport.init(), "Libcurl transport startup");
+
+    setStatus("starting browser", "loading");
     controller = new Controller({ serviceworker, transport });
     if (typeof controller.wait === "function") {
-      await controller.wait();
+      await withTimeout(controller.wait(), "Scramjet controller startup");
     }
 
     frame = controller.createFrame();
