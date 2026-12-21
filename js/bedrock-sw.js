@@ -1,11 +1,9 @@
-importScripts("/controller/controller.sw.js");
+importScripts("/controller/controller.sw.js?v=3.0.0-alpha.1");
 
 self.addEventListener("fetch", (event) => {
-  if (
-    self.$scramjetController &&
-    self.$scramjetController.shouldRoute(event)
-  ) {
-    event.respondWith(self.$scramjetController.route(event));
+  const controller = self.$scramjetController;
+  if (controller && controller.shouldRoute(event)) {
+    event.respondWith(controller.route(event));
   }
 });
 
