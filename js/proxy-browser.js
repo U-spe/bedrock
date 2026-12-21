@@ -83,7 +83,7 @@
         "";
       const pathname = scriptUrl ? new URL(scriptUrl).pathname : "";
       if (item.scope === location.origin + "/" &&
-          (pathname === "/sw.js" || pathname === "/js/bedrock-sw.js")) {
+          (pathname === "/sw.js")) {
         return item.unregister();
       }
       return Promise.resolve(false);
