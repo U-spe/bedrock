@@ -13,11 +13,11 @@
     },
     {
       "source": "/libcurl/index.mjs",
-      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/index.mjs"
+      "destination": "https://cdn.jsdelivr.net/npm/@mercuryworkshop/libcurl-transport@2.0.6/dist/index.mjs"
     },
     {
       "source": "/libcurl/:path*",
-      "destination": "https://bedrock-proxy-512242.subhub.tr/libcurl/:path*"
+      "destination": "https://cdn.jsdelivr.net/npm/@mercuryworkshop/libcurl-transport@2.0.6/dist/:path*"
     },
     {
       "source": "/scram/:path*",
