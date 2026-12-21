@@ -72,10 +72,51 @@
       throw new Error("This browser does not support service workers.");
     }
 
-    await navigator.serviceWorker.register(versioned("/js/bedrock-sw.js"), { scope: "/", updateViaCache: "none" });
-    const registration = await navigator.serviceWorker.ready;
+    // Remove the obsolete root worker from the earlier setup. Keep unrelated
+    // scoped workers (for example the game-paths worker) untouched.
+    const existingRegistrations = await navigator.serviceWorker.getRegistrations();
+    await Promise.all(existingRegistrations.map((item) => {
+      const scriptUrl =
+        item.active?.scriptURL ||
+        item.waiting?.scriptURL ||
+        item.installing?.scriptURL ||
+        "";
+      const pathname = scriptUrl ? new URL(scriptUrl).pathname : "";
+      if (item.scope === location.origin + "/" &&
+          (pathname === "/sw.js" || pathname === "/js/bedrock-sw.js")) {
+        return item.unregister();
+      }
+      return Promise.resolve(false);
+    }));
+
+    // Check the controller bundle before installing the worker. This turns
+    // HOKAS/Vercel 404 or HTML fallback responses into a useful error.
+    const controllerResponse = await fetch("/controller/controller.sw.js", {
+      cache: "no-store",
+      credentials: "same-origin"
+    });
+    const controllerType = controllerResponse.headers.get("content-type") || "";
+    if (!controllerResponse.ok || !/(javascript|ecmascript)/i.test(controllerType)) {
+      const preview = (await controllerResponse.text()).slice(0, 160).replace(/\\s+/g, " ");
+      throw new Error(
+        "Scramjet controller worker unavailable (" +
+        controllerResponse.status + ", " + (controllerType || "unknown content type") +
+        "). HOKAS /controller route returned: " + preview
+      );
+    }
+
+    const registration = await navigator.serviceWorker.register("/js/bedrock-sw.js", {
+      scope: "/",
+      updateViaCache: "none"
+    }).then((value) => value).catch((error) => {
+      throw new Error("Bedrock service worker registration failed: " + (error.message || error));
+    });
+    const readyRegistration = await navigator.serviceWorker.ready;
     const serviceworker =
-      registration.active || registration.waiting || registration.installing;
+      readyRegistration.active ||
+      registration.active ||
+      registration.waiting ||
+      registration.installing;
     if (!serviceworker) {
       throw new Error("The Bedrock service worker did not start.");
     }
