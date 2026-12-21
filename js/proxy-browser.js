@@ -126,10 +126,24 @@
     await loadScript("/controller/controller.api.js");
     await loadScript("/scram/scramjet-utils.js");
 
-    const transportModule = await import(versioned("/libcurl/index.mjs"));
+    const libcurlResponse = await fetch("/libcurl/index.mjs", {
+      cache: "no-store",
+      credentials: "same-origin"
+    });
+    const libcurlType = libcurlResponse.headers.get("content-type") || "";
+    if (!libcurlResponse.ok || !/(javascript|ecmascript)/i.test(libcurlType)) {
+      const preview = (await libcurlResponse.text()).slice(0, 180).replace(/\s+/g, " ");
+      throw new Error(
+        "Libcurl transport unavailable (" +
+        libcurlResponse.status + ", " + (libcurlType || "unknown content type") +
+        "). Vercel transport route returned: " + preview
+      );
+    }
+
+    const transportModule = await import("/libcurl/index.mjs?transport=2.0.6");
     const LibcurlClient =
-      transportModule.default ||
       transportModule.LibcurlClient ||
+      transportModule.default ||
       window.LibcurlClient;
     const Controller = resolveControllerClass();
 
