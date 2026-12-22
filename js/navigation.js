@@ -2,7 +2,6 @@
 (() => {
   "use strict";
 
-  const CLASSLINK_URL = "https://launchpad.classlink.com/";
   const QUICKCARD_SELECTOR = "[data-bedrock-quickcard]";
   let navigating = false;
 
@@ -170,14 +169,6 @@
     draw();
   }
 
-  function isCloakPage() {
-    return document.body?.dataset.bedrockCloak === "true";
-  }
-
-  function goToClassLink() {
-    window.location.assign(CLASSLINK_URL);
-  }
-
   /* =========================================
      LOAD LOCAL PAGES WITHOUT CHANGING THE URL
      ========================================= */
@@ -244,19 +235,8 @@
       return;
     }
 
-    if (isCloakPage()) {
-      const control = event.target.closest(
-        "a, button, input, select, textarea, [role='button']"
-      );
-
-      if (control) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        goToClassLink();
-      }
-
-      return;
-    }
+    // Legacy ClassLink cloak redirects are intentionally disabled.
+    // Tab identity settings must never hijack page navigation.
 
     const link = event.target.closest("a[href]");
 
@@ -288,14 +268,6 @@
 
     event.preventDefault();
     loadPage(target.href);
-  }, true);
-
-  document.addEventListener("submit", event => {
-    if (!isCloakPage()) return;
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    goToClassLink();
   }, true);
 
   // Start the background after the document body exists.
