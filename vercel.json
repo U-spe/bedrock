@@ -48,6 +48,15 @@
   ],
   "headers": [
     {
+      "source": "/js/navigation.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
+    {
       "source": "/js/bedrock-sw.js",
       "headers": [
         {
