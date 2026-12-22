@@ -11,56 +11,6 @@
       "permanent": false
     },
     {
-      "source": "/home",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/apps",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/settings",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/search",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/flashcards",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/html",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/flashcards.html",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/search.html",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/settings.html",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
-      "source": "/html.html",
-      "destination": "/main.html",
-      "permanent": false
-    },
-    {
       "source": "/lessons",
       "destination": "/lessons.html",
       "permanent": false
