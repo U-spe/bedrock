@@ -1,15 +1,74 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/main.html", "permanent": false },
-    { "source": "/index.html", "destination": "/main.html", "permanent": false },
-    { "source": "/home", "destination": "/main.html", "permanent": false },
-    { "source": "/apps", "destination": "/main.html", "permanent": false },
-    { "source": "/flashcards.html", "destination": "/main.html", "permanent": false },
-    { "source": "/search.html", "destination": "/main.html", "permanent": false },
-    { "source": "/settings.html", "destination": "/main.html", "permanent": false },
-    { "source": "/html.html", "destination": "/main.html", "permanent": false },
-    { "source": "/lessons", "destination": "/lessons.html", "permanent": false },
-    { "source": "/scram/scramjet-utils.js", "destination": "https://bedrock-proxy-512242.subhub.tr/utils/scramjet-utils.js" }
+    {
+      "source": "/",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/home",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/apps",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/settings",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/search",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/flashcards",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/flashcards.html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/search.html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/settings.html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/html.html",
+      "destination": "/main.html",
+      "permanent": false
+    },
+    {
+      "source": "/lessons",
+      "destination": "/lessons.html",
+      "permanent": false
+    },
+    {
+      "source": "/scram/scramjet-utils.js",
+      "destination": "https://bedrock-proxy-512242.subhub.tr/utils/scramjet-utils.js"
+    }
   ],
   "rewrites": [
     {
@@ -41,32 +100,64 @@
     {
       "source": "/js/bedrock-sw.js",
       "headers": [
-        { "key": "Service-Worker-Allowed", "value": "/" },
-        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
       ]
     },
     {
       "source": "/scram/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     },
     {
       "source": "/controller/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     },
     {
       "source": "/utils/:path*",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     },
     {
       "source": "/libcurl/:path*",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store, max-age=0" },
-        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "Content-Type",
+          "value": "application/javascript; charset=utf-8"
+        }
       ]
     },
     {
       "source": "/js/game-paths.js",
-      "headers": [{ "key": "Service-Worker-Allowed", "value": "/assets/lessons/" }]
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/assets/lessons/"
+        }
+      ]
     }
   ],
   "cleanUrls": true
