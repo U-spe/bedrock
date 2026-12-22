@@ -31,7 +31,11 @@
 * { scrollbar-color: var(--br-raised) var(--br-bg); }
 html, body { background-color: var(--br-bg); color: var(--br-text); }
 body:not(.lp-login-body) { position: relative; isolation: isolate; }
-body:not(.lp-login-body) > *:not(#br-video-background):not(#br-video-shade):not(#br-background-effects) { position: relative; z-index: 2; }
+/* Keep shared theme stacking away from page-owned full-screen layers. */
+body:not(.lp-login-body) > *:not(#br-video-background):not(#br-video-shade):not(#br-background-effects):not(.ambient):not(.home):not(#global-menu):not(#jumpscare):not(.statusbar) {
+  position: relative;
+  z-index: 2;
+}
 #br-video-background, #br-video-shade, #br-background-effects {
   position: fixed;
   inset: 0;
@@ -157,39 +161,19 @@ html:has(.br-settings-layout) {
   overflow-y: auto;
   scroll-behavior: smooth;
 }
-
 body:has(.br-settings-layout) {
   height: auto;
   min-height: 100vh;
   overflow-x: hidden;
   overflow-y: auto;
 }
-
-.br-page-content:has(.br-settings-layout) {
-  min-height: 100vh;
-}
-
-.br-settings-layout {
-  align-items: start;
-}
-
-.br-settings-sections {
-  min-width: 0;
-  padding-bottom: 24px;
-}
-
+.br-page-content:has(.br-settings-layout) { min-height: 100vh; }
+.br-settings-layout { align-items: start; }
+.br-settings-sections { min-width: 0; padding-bottom: 24px; }
 @media (max-width: 720px) {
-  html:has(.br-settings-layout) {
-    scroll-padding-top: 12px;
-  }
-
-  .br-settings-nav {
-    z-index: 5;
-  }
+  html:has(.br-settings-layout) { scroll-padding-top: 12px; }
+  .br-settings-nav { z-index: 5; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html:has(.br-settings-layout) {
-    scroll-behavior: auto;
-  }
+  html:has(.br-settings-layout) { scroll-behavior: auto; }
 }
