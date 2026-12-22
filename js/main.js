@@ -4,7 +4,6 @@
   const time = document.getElementById("time");
   const date = document.getElementById("date");
   const line = document.getElementById("rotating-line");
-  const scare = document.getElementById("jumpscare");
 
   function updateClock() {
     const now = new Date();
@@ -19,14 +18,12 @@
   window.setInterval(updateClock, 1000);
 
   const lines = [
-    "welcome home.",
+    "welcome home you donut!",
     "your games are waiting.",
     "built different. probably.",
-    "take a break. play something.",
-    "WAIT. WHO'S THAT?"
+    "take a break. play something."
   ];
   let lineIndex = 0;
-  let scareTimer;
   function nextLine() {
     if (!line) return;
     line.classList.add("swap");
@@ -34,16 +31,7 @@
       lineIndex = (lineIndex + 1) % lines.length;
       line.textContent = lines[lineIndex];
       line.classList.remove("swap");
-      if (lineIndex === lines.length - 1 && scare) {
-        scare.classList.add("active");
-        scare.setAttribute("aria-hidden", "false");
-        window.clearTimeout(scareTimer);
-        scareTimer = window.setTimeout(() => {
-          scare.classList.remove("active");
-          scare.setAttribute("aria-hidden", "true");
-        }, 1200);
-      }
-    }, 250);
+    }, 220);
   }
   if (line) window.setInterval(nextLine, 4200);
 
