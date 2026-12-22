@@ -4,61 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="bedrock. your place to play, explore and create.">
-
+  <meta name="description" content="bedrock. your place to play.">
   <title>bedrock</title>
-
   <link rel="icon" type="image/png" href="/assets/images/logo.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
-
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/menu.css">
   <link rel="stylesheet" href="/css/themes.css">
-
   <script src="/js/themes.js" defer></script>
   <script src="/js/hotkeys.js" defer></script>
   <script src="/js/globalmenu.js" defer></script>
   <script src="/js/main.js" defer></script>
 </head>
-
 <body>
   <div class="ambient" aria-hidden="true">
     <canvas id="stars-canvas"></canvas>
     <div class="ambient-glow"></div>
   </div>
-
   <div id="global-menu"></div>
-
   <main class="home">
     <section class="hero" aria-label="Welcome to Bedrock">
       <div class="brand">
         <img src="/assets/images/logo.png" alt="bedrock logo" class="brand-logo">
         <span class="brand-name">bedrock</span>
       </div>
-
       <p class="rotating-line" id="rotating-line">welcome home.</p>
-
       <div class="quick-links">
         <a class="quick-link featured" href="/lessons.html">
           <i class="ri-gamepad-line" aria-hidden="true"></i>
           <span>games</span>
         </a>
-        <a class="quick-link" href="/flashcards.html">
-          <i class="ri-apps-2-line" aria-hidden="true"></i>
-          <span>apps</span>
-        </a>
-        <a class="quick-link" href="/search.html">
-          <i class="ri-global-line" aria-hidden="true"></i>
-          <span>browser</span>
-        </a>
       </div>
     </section>
   </main>
-
+  <div id="jumpscare" class="jumpscare" aria-hidden="true">
+    <div class="scare-noise" aria-hidden="true"></div>
+    <div class="scare-face" aria-hidden="true">
+      <span class="eye left"></span><span class="eye right"></span><span class="mouth"></span>
+    </div>
+    <span class="scare-word">WAIT. WHO'S THAT?</span>
+  </div>
   <footer class="statusbar" aria-label="System status">
     <span id="date">loading...</span>
     <span class="separator" aria-hidden="true"></span>
