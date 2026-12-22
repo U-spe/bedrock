@@ -1,126 +1,89 @@
-
 (() => {
   "use strict";
 
   const time = document.getElementById("time");
-  const introVideoPath = "/assets/images/intro.mp4";
   const date = document.getElementById("date");
+  const line = document.getElementById("rotating-line");
+  const scare = document.getElementById("jumpscare");
 
   function updateClock() {
     const now = new Date();
-
-    if (time) {
-      time.textContent = now.toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-    }
-
-    if (date) {
-      date.textContent = now.toLocaleDateString([], {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        year: "numeric"
-      });
-    }
+    if (time) time.textContent = now.toLocaleTimeString([], {
+      hour: "2-digit", minute: "2-digit", second: "2-digit"
+    });
+    if (date) date.textContent = now.toLocaleDateString([], {
+      weekday: "short", month: "short", day: "numeric", year: "numeric"
+    });
   }
-
   updateClock();
   window.setInterval(updateClock, 1000);
 
-  function playIntro() {
-    if (sessionStorage.getItem("bedrock.intro.played") === "1") return;
-    sessionStorage.setItem("bedrock.intro.played", "1");
-
-    const overlay = document.createElement("div");
-    overlay.className = "bedrock-intro";
-    overlay.setAttribute("aria-label", "Bedrock intro");
-    const video = document.createElement("video");
-    video.src = introVideoPath;
-    video.autoplay = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    overlay.appendChild(video);
-    document.body.appendChild(overlay);
-
-    const close = () => {
-      if (!overlay.isConnected) return;
-      overlay.classList.add("is-leaving");
-      window.setTimeout(() => overlay.remove(), 350);
-    };
-    const fallback = window.setTimeout(close, 4000);
-    video.addEventListener("error", () => { window.clearTimeout(fallback); close(); }, { once: true });
-    video.play().catch(() => { window.clearTimeout(fallback); close(); });
-    window.setTimeout(() => { window.clearTimeout(fallback); close(); }, 4000);
+  const lines = [
+    "welcome home.",
+    "your games are waiting.",
+    "built different. probably.",
+    "take a break. play something.",
+    "WAIT. WHO'S THAT?"
+  ];
+  let lineIndex = 0;
+  let scareTimer;
+  function nextLine() {
+    if (!line) return;
+    line.classList.add("swap");
+    window.setTimeout(() => {
+      lineIndex = (lineIndex + 1) % lines.length;
+      line.textContent = lines[lineIndex];
+      line.classList.remove("swap");
+      if (lineIndex === lines.length - 1 && scare) {
+        scare.classList.add("active");
+        scare.setAttribute("aria-hidden", "false");
+        window.clearTimeout(scareTimer);
+        scareTimer = window.setTimeout(() => {
+          scare.classList.remove("active");
+          scare.setAttribute("aria-hidden", "true");
+        }, 1200);
+      }
+    }, 250);
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", playIntro, { once: true });
-  } else {
-    playIntro();
-  }
+  if (line) window.setInterval(nextLine, 4200);
 
   const canvas = document.getElementById("stars-canvas");
-
   if (!canvas) return;
-
   const ctx = canvas.getContext("2d");
-
-  let stars = [];
-  let w = 0;
-  let h = 0;
-  let dpr = 1;
+  if (!ctx) return;
+  let stars = [], width = 0, height = 0, ratio = 1;
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    w = window.innerWidth;
-    h = window.innerHeight;
-
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-
-    canvas.style.width = w + "px";
-    canvas.style.height = h + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.min(150, Math.floor(w * h / 9000));
-
+    ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * ratio);
+    canvas.height = Math.floor(height * ratio);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(150, Math.floor(width * height / 9000));
     stars = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 1.15 + .25,
-      a: Math.random() * .48 + .12,
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.15 + .25,
+      alpha: Math.random() * .48 + .12,
       phase: Math.random() * Math.PI * 2,
       speed: Math.random() * .012 + .003
     }));
   }
-
   function draw() {
-    ctx.clearRect(0, 0, w, h);
-
+    ctx.clearRect(0, 0, width, height);
     for (const star of stars) {
       star.phase += star.speed;
-
-      const alpha =
-        star.a * (.72 + Math.sin(star.phase) * .28);
-
       ctx.beginPath();
-      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-
-      ctx.fillStyle = `rgba(213,235,221,${alpha})`;
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(213,235,221,${star.alpha * (.72 + Math.sin(star.phase) * .28)})`;
       ctx.fill();
     }
-
-    requestAnimationFrame(draw);
+    window.requestAnimationFrame(draw);
   }
-
   window.addEventListener("resize", resize);
-
   resize();
   draw();
 })();
